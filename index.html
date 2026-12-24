@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibi &amp; Jérôme</title>
+<meta name="claude:search" content="Bunte Countdown-Webseite für ein Paar zwischen Berlin und Bogotá. Zeigt live Tage, Stunden, Minuten und Sekunden bis zum Wiedersehen am 14. Februar 2027 um 20:54 Uhr, dazu jeder Text auf Deutsch und Spanisch untereinander, zwei Stadtuhren, lustige Umrechnungen, ein kleines Wörterbuch und Fotos. Illustriertes Poster in Gelb, Blau und Rot.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Bibi &amp; Jérôme">
+<meta property="og:description" content="Countdown bis zum 14. Februar, 20:54 Uhr. Cuenta regresiva Berlín–Bogotá.">
+<meta property="og:image" content="https://jayjay2225.github.io/bibi-und-jerome/vorschau.jpg"><meta property="og:url" content="https://jayjay2225.github.io/bibi-und-jerome/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M16 29C4 20 1 14 1 9a8 8 0 0 1 15-4A8 8 0 0 1 31 9c0 5-3 11-15 20Z' fill='%23e2203c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
+<style>
+/* Idee: BVG-Gelb ist zufällig auch Kolumbien-Gelb. Gelb führt, Blau trägt, Rot sticht. */
+:root{color-scheme:light;--y:#ffcf0d;--b:#14308f;--n:#0b1a55;--r:#e2203c;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--y);color:var(--n);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Lilita One",Figtree,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:.6em}
+p{margin:0}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:4px solid var(--r);outline-offset:3px}
+.de,.es{display:block}.de{font-weight:800}.es{font-weight:400;color:var(--b);font-size:.96em}
+h2 .de,h3 .de,h2 .es,h3 .es,.end .de,.end .es{font-weight:400}h2 .es{font-size:.62em;margin-top:.15em}h3 .es{font-size:.78em}p .es,li .es,dd .es{margin-top:3px}
+#uhren .es,footer .es{color:#ffe278}#warten .es{color:#fff0ad}#reden .es{color:#c4142e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{position:relative;overflow:hidden;text-align:center;background:var(--y)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(8px,2vw,22px);padding:8px 8px 0}
+nav a{color:inherit;line-height:1.25;text-decoration:none;padding:10px 4px;min-height:44px}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+h1{font-size:clamp(46px,9vw,104px);padding:clamp(10px,2vw,24px) 16px 0}
+.sub{font-size:clamp(17px,2.2vw,21px);font-weight:600;padding:8px 16px 0;max-width:44em;margin:auto}
+#clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,16px);max-width:900px;margin:clamp(20px,3vw,34px) auto 0;padding:0 14px}
+#clock div{background:var(--b);color:#fff;border-radius:clamp(12px,2vw,22px);padding:clamp(12px,2vw,22px) 4px clamp(8px,1.4vw,14px)}
+#clock div:last-child{background:var(--r)}
+#clock b{display:block;font-size:clamp(38px,10vw,104px);line-height:1}
+#clock .es{color:#fff}#clock span{line-height:1.25;font-size:clamp(13px,2vw,18px)}
+#total{font-weight:600;padding:16px 16px 0}
+#total b{font-size:1.35em;font-weight:400}
+.kiss{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px 16px 0;position:relative;z-index:3}
+button{font:16px/1.25 Figtree,system-ui,sans-serif;min-height:56px;padding:6px 24px;border-radius:99px;border:3px solid var(--n);background:#fff;color:var(--n);cursor:pointer;transition:transform .12s}
+button:hover{background:var(--n);color:#fff}button:hover .es{color:#ffe278}button:active{transform:scale(.95)}
+#kn{font-size:15px;font-weight:600;padding:10px 16px 0;min-height:34px}
+.scene{display:grid;grid-template-columns:1fr 1fr;height:clamp(230px,34vw,440px);margin-top:4px;position:relative}
+.scene svg{width:100%;height:100%;display:block}
+.tag{position:absolute;bottom:14px;background:#fff;color:var(--n);font-weight:800;padding:5px 14px;border-radius:8px;font-size:15px}
+.tag.l{left:max(3vw,12px)}.tag.r{right:max(3vw,12px)}
+.scene .plane{height:auto;position:absolute;top:0;left:0;width:clamp(74px,10vw,120px);z-index:2;animation:fly 26s linear infinite}
+@keyframes fly{from{transform:translate(102vw,34px) rotate(-3deg)}50%{transform:translate(45vw,0)}to{transform:translate(-140px,30px) rotate(3deg)}}
+.scene .heart{height:auto;position:absolute;width:46px;z-index:4;pointer-events:none;left:0;top:0}
+</style>
+<header id="top">
+<nav aria-label="Abschnitte"><a href="#uhren" data-es="Relojes">Uhren</a><a href="#warten" data-es="La espera">Wartezeit</a><a href="#reden" data-es="Diccionario">Wörterbuch</a><a href="#fotos" data-es="Fotos">Fotos</a></nav>
+<h1>Bibi &amp; Jérôme</h1>
+<p class="sub" id="sub">Sie in Bogotá, er in Berlin. Am 14. Februar um 20:54 Uhr ist damit Schluss.</p>
+<div id="clock" role="timer" aria-label="Countdown bis zum 14. Februar 2027, 20:54 Uhr">
+<div><b class="num" id="d">–</b><span data-es="Días">Tage</span></div><div><b class="num" id="h">–</b><span data-es="Horas">Stunden</span></div><div><b class="num" id="m">–</b><span data-es="Minutos">Minuten</span></div><div><b class="num" id="s">–</b><span data-es="Segundos">Sekunden</span></div></div>
+<p id="total"><b class="num" id="ts">–</b> <span data-es="segundos para impacientes">Sekunden für Ungeduldige</span></p>
+<div class="kiss"><button id="k1" type="button" data-es="Beso a Bogotá">Kuss nach Bogotá schicken</button><button id="k2" type="button" data-es="Beso a Berlín">Kuss nach Berlin schicken</button></div>
+<p id="kn" aria-live="polite"></p>
+<div class="scene" id="scene">
+<svg class="plane" style="height:auto" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 28C14 18 34 17 92 18L108 4h8l-5 20c-1 6-6 8-14 8H24C12 32 6 32 8 28Z" fill="#fff"/><path d="M52 26h22l16 20h-9Z" fill="#14308f"/><path d="M56 18h14l12-12h-7Z" fill="#c9d3f5"/><path d="M108 4h8l-3 12h-15Z" fill="#e2203c"/><path d="M16 22h9v4H13Z" fill="#14308f"/></svg>
+<!-- Berlin -->
+<svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Berlin mit Fernsehturm, Brandenburger Tor und gelber U-Bahn">
+<circle cx="150" cy="190" r="110" fill="#ffe27a"/>
+<path d="M0 270h50v-40h60v24h50v-50h44v60h70v-34h60v50h66v-40h70v30h50v-46h80v216H0Z" fill="#f2a91b"/>
+<g><path d="M291 128h18l12 252h-42Z" fill="#dfe5fa"/><path d="M300 128h9l12 252h-21Z" fill="#a9b7e6"/><path d="M298 6h4l3 62h-10Z" fill="#e2203c"/><path d="M296 26h8v8h-8zM295 46h10v8h-10z" fill="#fff"/><circle cx="300" cy="102" r="36" fill="#dfe5fa"/><path d="M300 66a36 36 0 0 1 0 72 50 50 0 0 0 0-72Z" fill="#a9b7e6"/><path d="M265 98h70v11h-70Z" fill="#14308f"/><path d="M288 76l8 0-6 14h-8z" fill="#fff"/></g>
+<g><path d="M20 250h92v130H20Z" fill="#e2203c"/><path d="M12 242h108v12H12Z" fill="#a8122a"/><path d="M112 262h84v118h-84Z" fill="#fff"/><path d="M106 254h96v11h-96Z" fill="#a9b7e6"/><g fill="#ffcf0d"><path d="M34 268h16v24H34zM60 268h16v24H60zM86 268h16v24H86zM34 306h16v24H34zM86 306h16v24H86z"/></g><path d="M60 306h16v24H60z" fill="#0b1a55"/><g fill="#14308f"><path d="M126 278h14v24h-14zM148 278h14v24h-14zM170 278h14v24h-14zM126 316h14v24h-14zM148 316h14v24h-14zM170 316h14v24h-14z"/></g></g>
+<g><path d="M372 262h196v18H372Z" fill="#fbe9c0"/><path d="M382 280h176v14H382Z" fill="#d9b873"/><g fill="#fbe9c0"><path d="M382 294h18v86h-18zM414 294h18v86h-18zM446 294h18v86h-18zM476 294h18v86h-18zM508 294h18v86h-18zM540 294h18v86h-18z"/></g><g fill="#d9b873"><path d="M392 294h8v86h-8zM424 294h8v86h-8zM456 294h8v86h-8zM486 294h8v86h-8zM518 294h8v86h-8zM550 294h8v86h-8z"/></g><path d="M432 244h76v18h-76Z" fill="#fbe9c0"/><path d="M440 244c2-14 8-20 14-18l4 8 6-10 6 10 6-10 5 10 6-8c8 0 10 8 12 18Z" fill="#2f8f77"/><path d="M468 226v-18l12-4v22Z" fill="#2f8f77"/></g>
+<path d="M0 380h600v60H0Z" fill="#0b1a55"/>
+<g><path d="M150 342h300q14 0 14 16v34H150Z" fill="#ffcf0d"/><path d="M150 376h314v16H150Z" fill="#e0a500"/><g fill="#14308f"><path d="M160 350h38v20h-38zM222 350h38v20h-38zM284 350h38v20h-38zM346 350h38v20h-38zM430 350h24q4 2 4 10v10h-28z"/></g><g fill="#fff"><path d="M203 348h14v36h-14zM265 348h14v36h-14zM327 348h14v36h-14zM402 348h16v36h-16z"/></g><g fill="#0b1a55" stroke="#a9b7e6" stroke-width="3"><circle cx="190" cy="394" r="8"/><circle cx="246" cy="394" r="8"/><circle cx="362" cy="394" r="8"/><circle cx="420" cy="394" r="8"/></g></g>
+</svg>
+<!-- Bogotá -->
+<svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bogotá mit dem Berg Monserrate, bunten Häusern und Wachspalmen">
+<circle cx="440" cy="130" r="86" fill="#ff8a3c"/>
+<path d="M0 300C60 250 110 220 160 226 220 160 260 110 312 100 360 96 390 150 440 190 500 200 550 240 600 236V440H0Z" fill="#1d7a5f"/>
+<path d="M312 100C360 96 390 150 440 190 500 200 550 240 600 236V440H400C390 330 350 200 312 100Z" fill="#125443"/>
+<path d="M0 330C90 280 170 300 250 320S460 300 600 330V440H0Z" fill="#3aa06f"/>
+<g><path d="M278 74h54v32h-54Z" fill="#fff"/><path d="M316 74h16v32h-16Z" fill="#cdd6f3"/><path d="M272 76l33-18 33 18Z" fill="#e2203c"/><path d="M288 34h18v44h-18Z" fill="#fff"/><path d="M285 36l12-18 12 18Z" fill="#e2203c"/><path d="M296 6h2v12h-2zM292 10h10v2h-10z" fill="#0b1a55"/><path d="M293 46h8v12h-8zM300 90h10v16h-10z" fill="#0b1a55"/></g>
+<path d="M322 92L560 330" stroke="#0b1a55" stroke-width="2"/><g><path d="M428 206h34v22h-34Z" fill="#e2203c"/><path d="M432 210h11v9h-11zM447 210h11v9h-11z" fill="#fff"/><path d="M444 196h2v10h-2z" fill="#0b1a55"/></g>
+<g><path d="M62 190q6 100 2 190h10q-2-100-4-190Z" fill="#f3e6c8"/><path d="M546 214q-6 90-2 166h10q0-90-2-166Z" fill="#f3e6c8"/><g fill="none" stroke="#0f4a39" stroke-width="9" stroke-linecap="round"><path d="M66 190q-30-26-50 6M66 190q-16-36-40-34M66 190q4-38 26-42M66 190q28-24 48 8M66 190q-4 20-18 32M66 190q8 18 22 28"/><path d="M549 214q-26-22-44 6M549 214q-14-32-34-30M549 214q4-34 22-36M549 214q24-20 42 6M549 214q8 18 18 26"/></g></g>
+<g>
+<path d="M100 290h84v90h-84Z" fill="#ff5fa2"/><path d="M184 270h90v110h-90Z" fill="#19a7ce"/><path d="M274 296h80v84h-80Z" fill="#ffcf0d"/><path d="M354 276h92v104h-92Z" fill="#7b3fc4"/><path d="M446 298h78v82h-78Z" fill="#ff7a2f"/>
+<g fill="#b5432a"><path d="M94 278h96v14H94zM178 258h102v14H178zM268 284h92v14h-92zM348 264h104v14H348zM440 286h90v14h-90z"/></g>
+<g fill="#fff"><path d="M112 306h22v32h-22zM200 290h22v32h-22zM236 290h22v32h-22zM286 312h22v32h-22zM370 296h22v32h-22zM408 296h22v32h-22zM458 314h22v30h-22z"/></g>
+<g fill="#0b1a55"><path d="M116 310h14v24h-14zM204 294h14v24h-14zM240 294h14v24h-14zM290 316h14v24h-14zM374 300h14v24h-14zM412 300h14v24h-14zM462 318h14v22h-14z"/></g>
+<g fill="#7a2413"><path d="M150 326h22v54h-22zM216 336h26v44h-26zM322 332h22v48h-22zM388 342h26v38h-26zM492 330h22v50h-22z"/></g>
+<g fill="#e2203c"><circle cx="202" cy="324" r="5"/><circle cx="212" cy="326" r="5"/><circle cx="222" cy="324" r="5"/><circle cx="372" cy="330" r="5"/><circle cx="382" cy="332" r="5"/><circle cx="392" cy="330" r="5"/></g></g>
+<path d="M0 380h600v60H0Z" fill="#0b1a55"/>
+</svg>
+<span class="tag l">Berlin</span><span class="tag r">Bogotá</span>
+</div>
+</header>
+
+<style>
+#uhren{background:var(--n);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,56px)}
+.two h3{font-size:24px;color:var(--y)}
+.two .num{display:block;font-size:clamp(46px,10vw,112px)}
+.two p{font-size:clamp(16px,2vw,20px);max-width:24em}
+.far{margin-top:clamp(30px,4vw,48px);padding-top:24px;border-top:3px dashed #5a70cc;font-size:clamp(17px,2.2vw,21px);max-width:none}
+</style>
+<section class="band" id="uhren"><div class="in">
+<h2 data-es="¿Qué estará haciendo el otro?">Was macht der andere gerade?</h2>
+<div class="two"><div><h3>Berlin</h3><span class="num" id="cb">–</span><p id="tb"></p></div><div><h3>Bogotá</h3><span class="num" id="cc">–</span><p id="tc"></p></div></div>
+<p class="far" data-es="De por medio: seis horas y unos 9.400 kilómetros en línea recta. Son unos 52 millones de currywursts puestas en fila. Por favor, no repetir.">Dazwischen: sechs Stunden und rund 9.400 Kilometer Luftlinie. Das sind etwa 52 Millionen Currywürste, hintereinandergelegt. Bitte nicht nachlegen.</p>
+</div></section>
+
+<style>
+#warten{background:#c4142e;color:#fff}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(18px,3vw,40px)}
+.facts .num{display:block;font-size:clamp(34px,4.4vw,56px);color:var(--y)}
+.facts p{font-weight:600}
+.ber{margin-top:clamp(36px,5vw,60px)}.ber h3{font-size:clamp(24px,3.4vw,34px);margin-bottom:18px}
+.bar{display:grid;grid-template-columns:9.5em 1fr;align-items:center;gap:6px 14px;margin-top:10px;font-weight:600}
+.bar i{display:block;height:34px;border-radius:6px;background:#fff;min-width:6px}.bar .us{background:var(--y)}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr}}
+</style>
+<section class="band" id="warten"><div class="in">
+<h2 data-es="Así de larga es la espera">So lang ist das wirklich</h2>
+<div class="facts">
+<div><span class="num" id="f1">–</span><p data-es="noches por dormir. Las siestas no cuentan, pero ayudan.">Mal schlafen. Mittagsschlaf zählt nicht, hilft aber.</p></div>
+<div><span class="num" id="f2">–</span><p data-es="tintos en Bogotá, a tres por día">Tintos in Bogotá, bei drei am Tag</p></div>
+<div><span class="num" id="f3">–</span><p data-es="domingos sin compañía en el sofá para ver Tatort, la serie policíaca alemana">Sonntage ohne Couch-Partner für den Tatort</p></div>
+<div><span class="num" id="f4">–</span><p data-es="latidos, con el corazón en reposo a 70. En el reencuentro eso ya no aplica.">Herzschläge bei Ruhepuls 70. Beim Wiedersehen gilt der nicht.</p></div>
+</div>
+<div class="ber"><h3 data-es="De consuelo: el aeropuerto de Berlín tardó mucho más">Zum Trost: Der Berliner Flughafen hat viel länger gebraucht</h3>
+<div class="bar"><span data-es="BER: 5.170 días">BER: 5.170 Tage</span><i style="width:100%"></i><span id="ul">Wir</span><i class="us" id="ub" style="width:1%"></i></div></div>
+</div></section>
+
+<style>
+#reden{background:#fff}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,4vw,56px)}
+dl div{padding:18px 0;border-top:3px solid var(--n)}
+dt{font:400 clamp(22px,2.8vw,30px)/1.1 "Lilita One",Figtree,sans-serif}
+dt span{color:#c4142e}dd i{display:block;font-style:normal;color:#44507f;margin-bottom:6px}dd{margin:8px 0 0}
+@media(max-width:640px){dl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reden"><div class="in">
+<h2 data-es="Berlinés–colombiano para enamorados">Berlinisch–Kolumbianisch für Verliebte</h2>
+<dl id="dic"></dl></div></section>
+
+<style>
+#fotos{background:var(--y)}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+figure{margin:0;display:flex;flex-direction:column}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#e0a500}
+figcaption{font-weight:600;font-size:15px;line-height:1.35;padding:8px 2px 0}
+figure:first-child{grid-column:span 2;grid-row:span 2}figure:first-child img{flex:1}
+@media(max-width:800px){.g{grid-template-columns:1fr 1fr}figure:first-child{grid-row:auto}}
+</style>
+<section class="band" id="fotos"><div class="in">
+<h2 data-es="Pruebas fotográficas">Beweisfotos</h2><div class="g" id="gal"></div></div></section>
+
+<style>
+footer{background:var(--b);color:#fff}
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.plan li{border-top:8px solid var(--y);padding-top:14px}.plan li:last-child{border-color:var(--r)}
+.plan h3{font-size:25px;margin-bottom:8px}
+.end{margin-top:clamp(36px,5vw,60px);font:400 clamp(30px,6vw,64px)/1.05 "Lilita One",Figtree,sans-serif;color:var(--y)}
+@media(max-width:700px){.plan{grid-template-columns:1fr}}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:cf 4s linear infinite}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<footer class="band"><div class="in">
+<h2 data-es="El plan">Der Plan</h2>
+<ol class="plan">
+<li><h3 data-es="Ahora">Jetzt</h3><p data-es="Bibi está en Colombia y Jérôme en Berlín. Los dos miran esta página demasiado.">Bibi ist in Kolumbien, Jérôme in Berlin. Beide schauen zu oft auf diese Seite.</p></li>
+<li><h3 data-es="La última semana">Letzte Woche davor</h3><p data-es="Jérôme también se va de viaje, solo una semana. Cuenta como distracción.">Jérôme verreist auch noch schnell für eine Woche. Zählt als Ablenkung.</p></li>
+<li><h3 data-es="14 de febrero, 20:54">14. Februar, 20:54 Uhr</h3><p data-es="Los dos están de vuelta. Es domingo y San Valentín. Tatort lleva 39 minutos al aire, así que ya no alcanzamos a verlo.">Beide sind zurück. Es ist Sonntag und Valentinstag. Der Tatort läuft da seit 39 Minuten, den schaffen wir ohnehin nicht mehr.</p></li>
+</ol>
+<p class="end">Bis gleich. Nos vemos.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),T=Date.UTC(2027,1,14,19,54),f=n=>n.toLocaleString('de-DE'),t=(a,b)=>`<span class="de" lang="de">${a}</span><span class="es" lang="es">${b}</span>`,set=(e,h)=>{if(e.h!==h){e.h=h;e.innerHTML=h}},p=n=>String(n).padStart(2,'0');
+const DIC=[
+['Ick vermiss dir','Ich vermisse dich','Te extraño','Grammatikalisch falsch, inhaltlich völlig richtig.','La gramática está mal, el sentimiento está perfecto.'],
+['Dit is ja knorke','Das ist ja toll','¡Qué chévere!','Höchstes Lob. In Berlin sonst: „Kann man nich meckern.“','Elogio máximo. Lo normal en Berlín: «No me puedo quejar».'],
+['Een Kaffee, schwarz','Einen Kaffee, schwarz','Un tinto','Wer in Bogotá Tinto bestellt, bekommt Kaffee. Kein Wein. Jérôme, merken.','En Bogotá un tinto es café, no vino. Jérôme, toma nota.'],
+['Ick hab ’nen Kater','Ich habe einen Kater','Tengo guayabo','Guayabo ist eigentlich der Guavenbaum, Kater die männliche Katze. Hilft beides nicht.','Guayabo también es un árbol y Kater es el gato macho. Ninguno de los dos ayuda.'],
+['Bin gleich da','Ich bin gleich da','Ahorita','Heißt beides: irgendwann. Gilt nicht für den 14. Februar.','Las dos significan: algún día. No aplica para el 14 de febrero.'],
+['Na, Keule?','Na, mein Freund?','¿Quiubo, parce?','Die korrekte Begrüßung nach mehreren Wochen Trennung.','El saludo correcto después de varias semanas sin verse.']];
+const GAL=[
+['kuss-baum','Mistelzweig nicht gefunden, Weihnachtsbaum genommen.','Bibi und Jérôme küssen sich vor einem Weihnachtsbaum','Sin muérdago a la vista, sirvió el árbol de Navidad.','Bibi y Jérôme se besan frente a un árbol de Navidad'],
+['wasserfall','Berliner Regenwald: der Viktoriapark.','Selfie am Wasserfall im Viktoriapark','La selva berlinesa: el Viktoriapark.','Selfie junto a la cascada del Viktoriapark'],
+['kreuzberg','Kreuzberg: 66 Meter hoch. Bogotá: 2.640. Bibi gewinnt.','Selfie mit dem Kreuzbergdenkmal im Hintergrund','Kreuzberg: 66 metros de altura. Bogotá: 2.640. Gana Bibi.','Selfie con el monumento de Kreuzberg al fondo'],
+['currywurst','Candle-Light-Dinner, Berliner Fassung.','Selfie mit Currywurst und Pommes','Cena a la luz de las velas, versión Berlín.','Selfie con currywurst y papas fritas'],
+['kueche','Chefkoch und Frisur des Jahres, zusammen in einer Küche.','Selfie in der Küche','Chef del año y peinado del año, en una misma cocina.','Selfie en la cocina'],
+['baum','Lichterkette: an. Beide: auch.','Selfie vor dem Weihnachtsbaum','Luces: encendidas. Ellos dos: también.','Selfie frente al árbol de Navidad'],
+['dschungel-1','Dschungelexpedition mit Tischreservierung.','Selfie vor einer Wand mit Dschungelmotiv','Expedición a la selva, con mesa reservada.','Selfie frente a una pared con motivo de selva'],
+['dschungel-2','Zweiter Versuch, gleiches Grinsen.','Zweites Selfie vor der Dschungelwand','Segundo intento, la misma sonrisa.','Segundo selfie frente a la pared de selva'],
+['dschungel-3','Dritter Versuch, Kamera egal.','Bibi und Jérôme küssen sich vor der Dschungelwand','Tercer intento, qué importa la cámara.','Bibi y Jérôme se besan frente a la pared de selva']];
+const zeit=(d,z)=>new Intl.DateTimeFormat('de-DE',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+const tag=(d,z)=>{const[y,m,t]=new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).format(d).split('-').map(Number);return Date.UTC(y,m-1,t)/864e5};
+const pick=(l,h)=>{const x=l.filter(x=>x[0]<=h).pop();return t(x[1],x[2])};
+const B=[[0,'Jérôme schläft vermutlich. Diagonal, weil Platz ist.','Jérôme seguramente duerme. En diagonal, porque sobra espacio.'],[7,'Jérôme sucht vermutlich Kaffee und seine Mütze.','Jérôme seguramente busca café y su gorro.'],[10,'Jérôme gründet vermutlich gerade noch schnell eine Firma.','Jérôme seguramente está fundando otra empresa.'],[13,'Jérôme isst vermutlich eine Currywurst. Allein. Tragisch.','Jérôme seguramente come una currywurst. Solo. Trágico.'],[15,'Jérôme arbeitet vermutlich. Oder schaut auf diesen Countdown.','Jérôme seguramente trabaja. O mira esta cuenta regresiva.'],[19,'Jérôme spielt vermutlich Padel und redet von Bibi.','Jérôme seguramente juega pádel y habla de Bibi.'],[22,'Jérôme wartet vermutlich auf eine Nachricht aus Bogotá.','Jérôme seguramente espera un mensaje de Bogotá.']];
+const C=[[0,'Bibi schläft vermutlich. Bitte nicht anrufen, Jérôme.','Bibi seguramente duerme. No llamar, Jérôme.'],[7,'Bibi trinkt vermutlich den ersten Tinto.','Bibi seguramente se toma el primer tinto.'],[10,'Bibi isst vermutlich eine Arepa. Die zweite.','Bibi seguramente se come una arepa. La segunda.'],[13,'Bibi steht vermutlich im Stau. Es ist Bogotá.','Bibi seguramente está en un trancón. Es Bogotá.'],[17,'Bibi wartet vermutlich auf den Nachmittagsregen oder steht schon drin.','Bibi seguramente espera el aguacero de la tarde, o ya está debajo.'],[20,'Bibi tanzt vermutlich Salsa, während Berlin schon schläft.','Bibi seguramente baila salsa mientras Berlín ya duerme.']];
+let done=false;const SUB=['Sie in Bogotá, er in Berlin. Am 14. Februar um 20:54 Uhr ist damit Schluss.','Ella en Bogotá, él en Berlín. El 14 de febrero a las 20:54, hora de Berlín, eso se acaba.'];
+function tick(){
+ const now=new Date(),ms=Math.max(0,T-now),s=Math.floor(ms/1000);
+ $('d').textContent=Math.floor(s/86400);$('h').textContent=p(Math.floor(s/3600)%24);$('m').textContent=p(Math.floor(s/60)%60);$('s').textContent=p(s%60);$('ts').textContent=f(s);
+ const tb=zeit(now,'Europe/Berlin'),tc=zeit(now,'America/Bogota');
+ $('cb').textContent=tb;$('cc').textContent=tc;
+ const n=Math.max(0,tag(new Date(T),'Europe/Berlin')-tag(now,'Europe/Berlin'));
+ $('f1').textContent=f(n);$('f2').textContent=f(Math.round(s/86400*3));$('f3').textContent=f(Math.ceil(n/7));$('f4').textContent=f(Math.floor(ms/6e4*70));
+ set($('ul'),t('Wir: noch '+f(n)+(n===1?' Tag':' Tage'),'Nosotros: '+f(n)+(n===1?' día':' días')));$('ub').style.width=n/51.7+'%';
+ if(ms>0){set($('sub'),t(...SUB));set($('tb'),pick(B,+tb.slice(0,2)));set($('tc'),pick(C,+tc.slice(0,2)))}
+ else{set($('tb'),t('Beide hier. Endlich.','Los dos aquí. Por fin.'));set($('tc'),t('Bibi ist nicht mehr da. Zum Glück.','Bibi ya no está allá. Por suerte.'));
+  set($('sub'),t('¡Por fin! Bibi und Jérôme sind wieder zusammen. Bitte nicht stören.','Endlich! Bibi y Jérôme están juntos otra vez. No molestar.'));
+  if(!done){done=true;
+  for(let i=0;i<50;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${i*2}%;background:${['#e2203c','#14308f','#fff','#ff5fa2'][i%4]};animation-delay:${-(i*7%40)/10}s`;document.body.append(e)}}}
+}
+
+let k=0;try{k=+localStorage.getItem('kuesse')||0}catch{}
+const show=()=>{set($('kn'),k?t(`${f(k)} ${k===1?'Kuss':'Küsse'} von hier verschickt. Zollfrei.`,`${f(k)} ${k===1?'beso enviado':'besos enviados'} desde aquí. Sin pagar aduana.`):'')};
+function kiss(east){
+ k++;try{localStorage.setItem('kuesse',k)}catch{}show();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const w=$('scene').clientWidth,H=$('scene').clientHeight,e=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ e.setAttribute('viewBox','0 0 32 30');e.setAttribute('class','heart');e.style.height='auto';
+ e.innerHTML='<path d="M16 29C4 20 1 14 1 9a8 8 0 0 1 15-4A8 8 0 0 1 31 9c0 5-3 11-15 20Z" fill="#e2203c" stroke="#fff" stroke-width="2"/>';
+ $('scene').append(e);
+ const a=[];for(let i=0;i<=20;i++){const t=i/20,x=(east?.22+.5*t:.72-.5*t)*w,y=H*.62-Math.sin(Math.PI*t)*H*.6;a.push({transform:`translate(${x}px,${y}px) scale(${.6+Math.sin(Math.PI*t)*.9})`,opacity:i===20?0:1})}
+ e.animate(a,{duration:1900,easing:'ease-in-out'}).onfinish=()=>e.remove();
+}
+document.querySelectorAll('[data-es]').forEach(e=>set(e,t(e.textContent,e.dataset.es)));
+$('dic').innerHTML=DIC.map(([a,h,b,c,d])=>`<div><dt>${a} <span lang="es">= ${b}</span></dt><dd><i>Hochdeutsch: ${h}</i>${t(c,d)}</dd></div>`).join('');
+$('gal').innerHTML=GAL.map(([n,c,a,c2],i)=>`<figure><img src="fotos/${n}.jpg" alt="${a}"${n==='kueche'?' style="object-position:50% 40%"':''}${i?' loading="lazy"':''}><figcaption>${t(c,c2)}</figcaption></figure>`).join('');
+show();tick();setInterval(tick,250);
+$('k1').onclick=()=>kiss(true);$('k2').onclick=()=>kiss(false);
+}
+</script>
+</body></html>
