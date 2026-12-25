@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Bibi &amp; Jérôme</title>
 <meta name="claude:search" content="Bunte Countdown-Webseite für ein Paar zwischen Berlin und Bogotá. Zeigt live Tage, Stunden, Minuten und Sekunden bis zum Wiedersehen am 14. Februar 2027 um 20:54 Uhr, dazu jeder Text auf Deutsch und Spanisch untereinander, zwei Stadtuhren, lustige Umrechnungen, ein kleines Wörterbuch und Fotos. Illustriertes Poster in Gelb, Blau und Rot.">
 <meta name="robots" content="noindex,nofollow">
@@ -11,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
 <style>
 /* Idee: BVG-Gelb ist zufällig auch Kolumbien-Gelb. Gelb führt, Blau trägt, Rot sticht. */
-:root{color-scheme:light;--y:#ffcf0d;--b:#14308f;--n:#0b1a55;--r:#e2203c;--w:#fff}
+:root{color-scheme:light dark;--y:#ffcf0d;--b:#14308f;--n:#0b1a55;--r:#e2203c;--w:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--y);color:var(--n);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -24,6 +25,7 @@ p{margin:0}
 :focus-visible{outline:4px solid var(--r);outline-offset:3px}
 .de,.es{display:block}.de{font-weight:800}.es{font-weight:400;color:var(--b);font-size:.96em}
 h2 .de,h3 .de,h2 .es,h3 .es,.end .de,.end .es{font-weight:400}h2 .es{font-size:.62em;margin-top:.15em}h3 .es{font-size:.78em}p .es,li .es,dd .es{margin-top:3px}
+header .es,#fotos .es{color:var(--n);font-weight:600}#fotos h2 .es{font-weight:400}
 #uhren .es,footer .es{color:#ffe278}#warten .es{color:#fff0ad}#reden .es{color:#c4142e}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
@@ -39,12 +41,12 @@ h1{font-size:clamp(46px,9vw,104px);padding:clamp(10px,2vw,24px) 16px 0}
 #clock div{background:var(--b);color:#fff;border-radius:clamp(12px,2vw,22px);padding:clamp(12px,2vw,22px) 4px clamp(8px,1.4vw,14px)}
 #clock div:last-child{background:var(--r)}
 #clock b{display:block;font-size:clamp(38px,10vw,104px);line-height:1}
-#clock .es{color:#fff}#clock span{line-height:1.25;font-size:clamp(13px,2vw,18px)}
+header #clock .es{color:#fff}#clock span{line-height:1.25;font-size:clamp(13px,2vw,18px)}
 #total{font-weight:600;padding:16px 16px 0}
 #total b{font-size:1.35em;font-weight:400}
 .kiss{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px 16px 0;position:relative;z-index:3}
 button{font:16px/1.25 Figtree,system-ui,sans-serif;min-height:56px;padding:6px 24px;border-radius:99px;border:3px solid var(--n);background:#fff;color:var(--n);cursor:pointer;transition:transform .12s}
-button:hover{background:var(--n);color:#fff}button:hover .es{color:#ffe278}button:active{transform:scale(.95)}
+button:hover{background:var(--n);color:#fff}header button:hover .es{color:#ffe278}button:active{transform:scale(.95)}
 #kn{font-size:15px;font-weight:600;padding:10px 16px 0;min-height:34px}
 .scene{display:grid;grid-template-columns:1fr 1fr;height:clamp(230px,34vw,440px);margin-top:4px;position:relative}
 .scene svg{width:100%;height:100%;display:block}
